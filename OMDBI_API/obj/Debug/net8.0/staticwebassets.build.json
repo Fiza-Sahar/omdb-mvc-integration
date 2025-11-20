@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "x4FSpXX8hSvXrn8dG0rlfhLiqDntlpaiXfNG5wfTsE0=",
+  "Source": "OMDBI_API",
+  "BasePath": "_content/OMDBI_API",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

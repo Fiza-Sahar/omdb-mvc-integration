@@ -1,0 +1,21 @@
+﻿@model OmdbDemo.Models.OmdbMovieDetails
+
+<h2>@Model.Title (@Model.Year)</h2>
+
+<div style="display:flex; margin-top:10px;">
+    <img src="@Model.Poster" alt="@Model.Title" style="width:200px; height:auto; margin-right:20px;" />
+    <div>
+        <p><strong>Genre:</strong> @Model.Genre</p>
+        <p><strong>Director:</strong> @Model.Director</p>
+        <p><strong>Actors:</strong> @Model.Actors</p>
+        <p><strong>Runtime:</strong> @Model.Runtime</p>
+        <p><strong>IMDb Rating:</strong> @Model.imdbRating</p>
+        <p><strong>Plot:</strong> @Model.Plot</p>
+        <p><strong>Awards:</strong> @Model.Awards</p>
+    </div>
+</div>
+
+<p>
+    <a href="/Movies/Index">Back to Search</a>
+
+</p>

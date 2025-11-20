@@ -1,0 +1,44 @@
+﻿@model List<OmdbDemo.Models.OmdbSearchResult>
+
+@{
+    ViewData["Title"] = "Movie Search";
+}
+
+<h2>Movie Search (OMDb)</h2>
+
+<!-- Search Form -->
+<form method="get" asp-controller="Movies" asp-action="Index">
+    <input type="text" name="q" value="@ViewBag.Query" placeholder="Type movie name..." />
+    <button type="submit">Search</button>
+</form>
+
+<!-- Show API error if any -->
+@if (ViewBag.Error != null)
+{
+    <div style="color:red; margin-top:10px;">@ViewBag.Error</div>
+}
+
+<!-- Show movies if data exists -->
+@if (Model != null && Model.Count > 0)
+{
+    <div style="margin-top:20px;">
+        @foreach (var item in Model)
+        {
+            <div style="margin-bottom:15px; border-bottom:1px solid #ddd; padding-bottom:10px; display:flex; align-items:center;">
+                <img src="@item.Poster" alt="@item.Title" style="width:80px; height:auto; margin-right:15px;" />
+                <div>
+                    <strong>@item.Title</strong> (@item.Year) — @item.Type<br />
+                    IMDb ID: @item.imdbID <br />
+                    <a href="/Movies/Details?id=@item.imdbID">View Details</a>
+
+
+
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div style="margin-top:20px;">Type a movie name above and press Search.</div>
+}
